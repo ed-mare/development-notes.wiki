@@ -1,1 +1,1 @@
-Welcome to the development-notes wiki!
+This is a repository with notes on technologies used.
