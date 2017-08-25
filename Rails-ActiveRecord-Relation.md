@@ -1,4 +1,4 @@
-## Eagerload with Limits
+### Eagerload with Limits
 
 Can be achieved with a `merge` like so (works with Rails 5.0.x)
 
@@ -7,7 +7,6 @@ Can be achieved with a `merge` like so (works with Rails 5.0.x)
 
 query = Item.all.merge(Comment.limit(10)).includes(:comments)
 
-# Produces
 # SELECT  "items".* FROM "items" LIMIT ?  [["LIMIT", 10]]
 # SELECT "comments".* FROM "comments" WHERE "comments"."item_id" IN (1, 2, 3, 4, 5, 6)
 
