@@ -991,8 +991,8 @@ Methods available by other libraries
 
 Note:
 
-- .sort() is unstable so be sure to pass a comparer function to it (i.e., `.sort((a, b) => a - b)`).
-- No min/max like Ruby Array.min/max - use Math.min(...array)/Math.max(...array) for numbers.
+- `.sort()` is unstable so be sure to pass a comparer function to it (i.e., `.sort((a, b) => a - b)`).
+- No min/max like Ruby Array.min/max - use `Math.min(...array)`/ `Math.max(...array)` for numbers.
 
 ```javascript
 let a = [1, 2, 3, 4];
@@ -1123,7 +1123,7 @@ when "F"
   puts "I'm F"
 else
   puts "I'm none of the above letters"
-end # "I'm C or D"  (does not hit "I'm C or D" case)
+end # "I'm C or D"  (does not hit "I'm C or E" case)
 ```
 
 **Javascript**
