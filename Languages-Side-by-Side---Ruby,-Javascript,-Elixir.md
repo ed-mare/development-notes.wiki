@@ -1,4 +1,4 @@
-## Ruby, Javascript, Elixir: Side-by-Side
+## Ruby, Javascript, Elixir (WIP): Side-by-Side
 
 - [Data Types](#data-types)
 - [Falsy](#falsy)
@@ -20,6 +20,7 @@
 - [Mixins](#mixins)
 - [This/Self](#thisself)
 - [Closures](#closures)
+- [Benchmark](#benchmark)
 
 ### Data types
 
@@ -30,6 +31,20 @@ There are no primitive data types in Ruby. Everything is an object, even literal
 <code>Numeric (Integer, Fixnum, Float, Rational, Complex, Bignum, BigDecimal), String, True, False, Nil, Symbol, Array, Hash</code>.
 
 Don't use `Float` for serious calculations (i.e., [currency](http://vaidehijoshi.github.io/blog/2015/02/10/money-makes-the-world-go-round-using-money-rails-and-bigdecimal/)) - it's not precise. Use `BigDecimal` instead.
+
+Symbols are immutable. Beware of [Symbol DoS](https://www.sitepoint.com/symbol-gc-ruby-2-2/)
+in Ruby < 2.2 (garbage collection of symbols). Like a enum but the symbol is the value itself,
+i.e., like states - :success, :fail, :canceled. Why use them? Like numeric or true/false,
+it points to the same object no matter where it's used so it reduces memory.
+
+```ruby
+# See all symbols with `Symbol.all_symbols`.
+
+ :foo
+ :'foo'
+ 'foo'.to_sym
+ %s{foo}
+ ```
 
 ```ruby
 1.3 - 1.0 == 0.3 # false (returns 0.30000000000000004)
@@ -143,7 +158,6 @@ String(123) # '123'
 String(nil) # => ''
 String([1,:a,'foo']) # => "[1, :a, \"foo\"]"
 nil.to_s # => ''s
-
 Integer(1) # => 1
 Integer(1.2) # => 1
 Integer('1') # => 1
@@ -169,6 +183,7 @@ BigDecimal('1.234').to_f # => 1.234
 
 DateTime.strptime('07/06/2015', '%m/%d/%Y').iso8601(0) # => "2015-07-06T00:00:00+00:00"
 DateTime.parse('2001-02-03T04:05:06.123456789+07:00').iso8601(2) # => "2001-02-03T04:05:06.12+07:00"
+DateTime.parse('2001-02-03') # => #<Date: 2001-10-12...
 # change the time zone
 DateTime.now.new_offset('-07:00').strftime('%m/%d/%Y %l:%M:%S %p %Z').squeeze(" ") # => "07/13/2017 2:35:03 PM -07:00"
 ```
@@ -251,7 +266,7 @@ first, *remainder = [1, 2, 3, 4, 5] # first => 1, remainder => [2, 3, 4, 5]
 *, last = [1, 2, 3, 4, 5] # last => 5
 first, *, last = [1, 2, 3, 4, 5] # first => 1, last => 5
 [1, 2, *[3, 4, 5]] # => [1, 2, 3, 4, 5]
-*"a b c d e f" # => ["a b c d e f"]
+val = *"a b c d e f" # => ["a b c d e f"]
 
 class Foo
   @attrs = [:top, :bottom, :left, :right]
@@ -375,6 +390,9 @@ Foo.new.respond_to?(:bar) # true
 Foo.new.respond_to?(:qux) # false (private method)
 Foo.new.respond_to?(:qux, true) # true
 Foo.respond_to?(:baz) # true
+
+# Because there is no Boolean type...
+!!foo == foo  # will tell you if it's true or false
 ```
 
 `is_a?` returns true if class or module is in the object's class's ancestors array.
@@ -408,6 +426,17 @@ b.is_a?(M) # true
 [isMap](https://github.com/lodash/lodash/blob/master/isMap.js), [isString](https://github.com/lodash/lodash/blob/master/isString.js) and more.
 
 ```javascript
+// or use lodash method.
+function isObject(value) {
+  // typeof null === 'object' => true  typeof [] === 'object' => true
+  return (value !== null) && (typeof value === "object")
+}
+
+// or exclude arrays too...
+function isObject(value) {
+  return (value !== null) && (typeof value === "object") && !(value instanceof Array)
+}
+
 // Built-in checks
 
 Number.isInteger(21) // true
@@ -420,7 +449,7 @@ typeof 'foo' === 'number' // false
 Number.isNaN(NaN) // true
 Number.isNaN(3) // false
 Number.isNaN('a string') // false
-isNaN(NaN) // true - better browser support
+isNaN(NaN) // true - better browser support but Number.isNaN is a better implementation
 
 Array.isArray([1, 2, 3]);  // true
 Array.isArray({foo: 123}); // false
@@ -991,8 +1020,8 @@ Methods available by other libraries
 
 Note:
 
-- `.sort()` is unstable so be sure to pass a comparer function to it (i.e., `.sort((a, b) => a - b)`).
-- No min/max like Ruby Array.min/max - use `Math.min(...array)`/ `Math.max(...array)` for numbers.
+- .sort() is unstable so be sure to pass a comparer function to it (i.e., `.sort((a, b) => a - b)`).
+- No min/max like Ruby Array.min/max - use `Math.min(...array)`/`Math.max(...array)` for numbers.
 
 ```javascript
 let a = [1, 2, 3, 4];
@@ -1064,6 +1093,7 @@ Array.prototype.uniq = function() {
 
 ["a", "b", "c"].join(", ") // => "a, b, c"
 ["a", "b", "c"].map(e => e + '-1') // => [ 'a-1', 'b-1', 'c-1' ]
+["a", "b", "c"].reverse() // => ["c", "b", "a"]
 
 // NOTE: sort modifies in place
 [2, 1.2, 5, 1.1].slice().sort((a, b) => a - b); // => [ 1.1, 1.2, 2, 5 ] - slice creates copy
@@ -1346,7 +1376,9 @@ console.log(s.width); // 3
 console.log(s.getArea()); // 9 include extra console statement.
 ```
 
-#### ES5 way...
+#### ES5
+
+The constructor function.
 
 ```javascript
 // Foo is namespace to avoid collisions
@@ -1365,6 +1397,38 @@ Foo.Rectangle.prototype.getArea = function() {
 
 var r = new Foo.Rectangle(5, 10);
 r.getArea(); // 50
+```
+
+#### Factory Functions
+
+- https://www.youtube.com/watch?v=ImwrezYhw4w
+- https://medium.com/javascript-scene/javascript-factory-functions-with-es6-4d224591a8b1
+
+**Advantages**: This avoids issues with 'this' by not using `this` which is a banana peel waiting to be
+stepped on. **Disadvantages**: Each instance re-creates methods, etc. v.s. sharing the prototype
+so don't use this technique if creating many, many instances. Updating properties doesn't work.
+
+```javascript
+const dog = (name, age) => {
+  // don't use this, use local variables
+  const sound = 'woof';
+  // closure provides access to local variables
+  return {
+    age: age,
+    name: name,
+    talk: function() {
+      console.log(`I am ${name}. Hear me ${sound}!`);
+    }
+  }
+}
+const sniffles = dog('sniffles');
+sniffles.talk(); // I am sniffles. Hear me woof!
+
+const z = sniffles.talk;
+z(); // I am sniffles. Hear me woof!
+
+sniffles.name = 'spot';
+sniffles.talk(); // (woops!) I am sniffles. Hear me woof!
 ```
 
 ### Reopen Classes/Prototype
@@ -1401,7 +1465,8 @@ Foo.baz
 
 **Javascript**
 
-Note: class declarations are not hoisted. The bodies of classes are executed in strict mode i.e. constructor, static and prototype methods, getter and setter functions.
+Note: class declarations are not hoisted. The bodies of classes are executed in strict mode i.e.
+constructor, static and prototype methods, getter and setter functions.
 
 ```javascript
 class Dog {
@@ -1743,4 +1808,77 @@ function logName(first, last){
 let log = logName('Jane', 'Doe');
 nameCount = 5; // different than when closure was created.
 log(); // Full name is Jane Doe. Name count: 6.
+```
+
+### Benchmark
+
+**Ruby**
+
+- http://rubylearning.com/blog/2013/06/19/how-do-i-benchmark-ruby-code/
+- https://ruby-doc.org/stdlib-2.4.1/libdoc/benchmark/rdoc/Benchmark.html
+
+```ruby
+require 'benchmark'
+
+array = Array(1..10_000_000)
+
+# 7 is label width. Label = reverse and reverse!
+# do side-by-side comparisons
+result = Benchmark.bmbm(7) do |bm|
+  bm.report('reverse') do
+    array.dup.reverse
+  end
+  bm.report('reverse!') do
+    array.dup.reverse!
+  end
+end
+```
+
+**Javascript**
+
+- https://jsperf.com/
+- https://benchmarkjs.com
+
+```javascript
+// Example at https://repl.it/JXRz/6
+const Perf = {
+  median: function(sequence) {
+    sequence.sort();
+    let len = sequence.length;
+    if (len % 2 === 0) {
+       return (sequence[len / 2 - 1] + sequence[len / 2]) / 2;
+    } else {
+      return sequence[Math.floor(len / 2)];
+    }
+  },
+  mean: function(sequence) {
+    let sum = sequence.reduce((acc, v) => acc + v, 0);
+    return (sum / sequence.length);
+  },
+  execute: function(times, func, calc) {
+    let acc = [];
+
+    for (let i = 0; i < times; i++) {
+      let t0 = performance.now();
+      let result = func.call();
+      let t1 = performance.now();
+      let time = (t1 - t0);
+      acc.push(time);
+    }
+    return calc ? calc(acc) : acc;
+  }
+}
+
+let times = Perf.execute(11, function() {
+  for (let i = 0; i < 1000000; i++) {
+    // just wasting time
+  }
+});
+
+console.log(times.sort());
+let mean = Perf.mean(times);
+console.log('(Mean) It took ' + mean.toFixed(4) + ' ms');
+
+let median = Perf.median(times);
+console.log('(Median) It took ' + median.toFixed(4) + ' ms');
 ```
