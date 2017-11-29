@@ -21,6 +21,7 @@
 - [This/Self](#thisself)
 - [Closures](#closures)
 - [Benchmark](#benchmark)
+- [View Callstack](#view-callstack)
 
 ### Data types
 
@@ -368,6 +369,13 @@ items === itemsCopy // false
 // object
 let obj = { a: 0 , b: 1, c: 2};
 let objCopy = Object.assign({}, obj);
+
+// copy a string - string operations like slice should return a 
+// copy but this varies from browser to browser -> 
+// https://stackoverflow.com/questions/31712808/how-to-force-javascript-to-deep-copy-a-string
+let str = "one two three";
+let strCopy = new String(str);
+str === strCopy // false
 ```
 
 ### Data Checking
@@ -1881,4 +1889,58 @@ console.log('(Mean) It took ' + mean.toFixed(4) + ' ms');
 
 let median = Perf.median(times);
 console.log('(Median) It took ' + median.toFixed(4) + ' ms');
+```
+
+### View callstack
+
+- From https://stackoverflow.com/questions/11122233/get-current-stack-trace-in-ruby-without-raising-an-exception
+
+```ruby
+# /tmp/caller.rb
+
+def foo
+  puts caller # Kernel#caller returns an array of strings
+end
+
+def bar
+  foo
+end
+
+def baz
+  bar
+end
+
+baz
+Output:
+
+caller.rb:8:in `bar'
+caller.rb:12:in `baz'
+caller.rb:15:in `<main>'
+```
+
+**Javascript**
+
+- From https://til.hashrocket.com/posts/478143b559-print-call-stack-on-javascript
+
+```javascript
+console.log(new Error().stack);
+
+// Example from link above
+
+function firstFunction() {
+    secondFunction();
+}
+function secondFunction() {
+    thridFunction();
+}
+function thridFunction() {
+    console.log(new Error().stack);
+}
+firstFunction();
+
+//=> Error
+//    at thridFunction (<anonymous>:2:17)
+//    at secondFunction (<anonymous>:5:5)
+//    at firstFunction (<anonymous>:8:5)
+//    at <anonymous>:10:1
 ```
