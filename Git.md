@@ -4,8 +4,8 @@
 
 #### .gitignore
 
-Help - https://www.atlassian.com/git/tutorials/gitignore
-Templates - https://github.com/github/gitignore
+- Help - https://www.atlassian.com/git/tutorials/gitignore
+- Templates - https://github.com/github/gitignore
 
 ```shell
 # ignore /tmp and all its files
