@@ -445,14 +445,29 @@ function isObject(value) {
   return (value !== null) && (typeof value === "object") && !(value instanceof Array)
 }
 
-// Built-in checks
+// Use typeof with primitive types:
 
-Number.isInteger(21) // true
-Number.isInteger('21') // false
-typeof 21 === 'number' // true - better browser support
+typeof 21 === 'number' // true
 typeof 21.5465 === 'number' // true
 typeof NaN === 'number' // true
 typeof 'foo' === 'number' // false
+typeof 'foo' === 'string' // true 
+typeof true === 'boolean' // true
+typeof null === 'object' // true
+const f = function() {}
+typeof f === 'function' // true
+
+// Use instanceof if a value is an instance of a class or a constructor:
+
+class Car {}
+car = new Car();
+car instanceof Car; // true 
+new Date() instanceof Date; // true
+
+// Or use Built-in checks
+
+Number.isInteger(21) // true
+Number.isInteger('21') // false
 
 Number.isNaN(NaN) // true
 Number.isNaN(3) // false
