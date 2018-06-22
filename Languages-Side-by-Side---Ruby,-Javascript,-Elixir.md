@@ -3,7 +3,7 @@
 - [Data Types](#data-types)
 - [Falsy](#falsy)
 - [Operators](#operators)
-- [Parsing / Coercion](#parsing-coercion)
+- [Parsing / Coercion](#parsing--coercion)
 - [Destructuring](#destructuring)
 - [Splat, Spread](#splat-spread)
 - [Freeze](#freeze)
