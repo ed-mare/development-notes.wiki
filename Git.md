@@ -113,6 +113,12 @@ git merge <branch name>
 git push origin master
 ```
 
+#### Get History of File 
+
+```shell 
+git log --follow -p -- file
+``` 
+
 ### Remote Origin Url
 
 ```shell
