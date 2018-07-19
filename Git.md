@@ -73,6 +73,9 @@ git rm --cached <file>
 
 # remove last commit that hasn't been pushed yet
 git reset --hard HEAD^ <file>
+
+# recover files accidentally deleted that have been pushed
+git checkout <last commit with files>^ -- <path to deleted folder or file>
 ```
 
 #### Delete
