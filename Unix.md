@@ -314,6 +314,10 @@ lsof /var
 
 # include ip sockets, port
 lsof -i -n -P | grep sendmail
+
+# View network activity of an application or user in realtime
+# -r is repeat
+lsof -r 2 -p PID -i -a
 ```
 ### kill
 Kill a process.
