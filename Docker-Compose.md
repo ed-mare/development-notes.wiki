@@ -9,6 +9,6 @@ Getting error...
 
 Try: 
 
-`Running sudo chmod 755 -R . fixed my issue.`
+`Running sudo chmod 755`
 
 If that doesn't work, see other answers at [StackOverflow](https://github.com/docker/compose/issues/4181).
