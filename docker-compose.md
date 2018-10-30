@@ -9,6 +9,6 @@ Getting error...
 
 Try: 
 
-`Running sudo chmod 755`
+`sudo chmod 755 <possible offending files>`
 
 If that doesn't work, see other answers at [StackOverflow](https://github.com/docker/compose/issues/4181).
