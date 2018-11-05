@@ -2,33 +2,23 @@
 
 ### [extra_hosts](https://docs.docker.com/compose/compose-file/#extra_hosts )
 
-Add hostname mappings.
-
-```
-extra_hosts:
- - "somehost:162.242.195.82"
- - "otherhost:50.31.209.229"
-```
-
-An entry with the ip address and hostname **is created in /etc/hosts inside containers** for this service, e.g:
-
-```
-162.242.195.82  somehost
-50.31.209.229   otherhost
-```
-
-Example:
+Add hostname mappings inside containers.
 
 ```
 services:
   foo:
     image: "foo/bar"
-    hostname: zalenium
     tty: true
     ports:
       - 4444:4444
     extra_hosts:
       - "admin.foo.local:127.0.0.1"
+```
+
+This adds the following to /etc/hosts **inside the foo container**:
+
+```
+127.0.0.1	admin.foo.local
 ```
 
 ### [aliases](https://docs.docker.com/compose/compose-file/#aliases)
