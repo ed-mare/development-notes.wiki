@@ -73,7 +73,7 @@ As of Rails 5.2.1 and DelayJob (4.1.3 active record), **after_perform** DOES NOT
 
 ## Lifecycle 
 
-[DelayJob Lifecycle](https://www.rubydoc.info/github/collectiveidea/delayed_job/Delayed/Lifecycle)
+* [DelayJob Lifecycle](https://www.rubydoc.info/github/collectiveidea/delayed_job/Delayed/Lifecycle)
 
 Global hooks can be added with DelayJob plugins. Events are:
 
@@ -117,4 +117,20 @@ module DelayedJob
     
   end
 end
+```
+
+## Priority 
+
+* The lower the number the higher the priority. 
+* 0 is the lowest. Don't assign to a queue -- reserve to force a job to the top when needed. 
+* A default priority can be assigned to a queue. Example:
+
+```ruby 
+# Add to delayjob initializer
+Delayed::Worker.queue_attributes = {
+  default: { priority: 5 },
+  foo: { priority: 1 },
+  bar: { priority: 2 },
+  bad: { priority: 3 }
+}
 ```
