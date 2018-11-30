@@ -1,5 +1,6 @@
 ##  Articles 
 
+* [DelayJob Github](https://github.com/collectiveidea/delayed_job#hooks)
 * [Salsify: Delayed Job Callbacks and Hooks](https://www.salsify.com/blog/engineering/delayed-jobs-callbacks-and-hooks-in-rails)
 
 ## Order of Execution
@@ -21,6 +22,40 @@ The order of callback calls for a **failed** job execution is:
 * after
 * failure
 
+Hooks are used in your job class:
+
+```ruby
+class ParanoidNewsletterJob < NewsletterJob
+  def enqueue(job)
+    record_stat 'newsletter_job/enqueue'
+  end
+
+  def perform
+    emails.each { |e| NewsletterMailer.deliver_text_to_email(text, e) }
+  end
+
+  def before(job)
+    record_stat 'newsletter_job/start'
+  end
+
+  def after(job)
+    record_stat 'newsletter_job/after'
+  end
+
+  def success(job)
+    record_stat 'newsletter_job/success'
+  end
+
+  def error(job, exception)
+    Airbrake.notify(exception)
+  end
+
+  def failure(job)
+    page_sysadmin_in_the_middle_of_the_night
+  end
+end
+```
+
 ### ActiveJob
 
 ActiveJob callbacks are: 
@@ -35,3 +70,51 @@ ActiveJob callbacks are:
 ### DelayJob callbacks != ActiveJob callbacks
 
 As of Rails 5.2.1 and DelayJob (4.1.3 active record), **after_perform** DOES NOT execute when an exception is thrown. DelayJob's **after** callback is superior because it's always called.
+
+## Lifecycle 
+
+[DelayJob Lifecycle](https://www.rubydoc.info/github/collectiveidea/delayed_job/Delayed/Lifecycle)
+
+Global hooks can be added with DelayJob plugins. Events are:
+
+```ruby 
+EVENTS =
+{
+  :enqueue    => [:job],
+  :execute    => [:worker],
+  :loop       => [:worker],
+  :perform    => [:worker, :job],
+  :error      => [:worker, :job],
+  :failure    => [:worker, :job],
+  :invoke_job => [:job]
+}.freeze
+```
+
+Example:
+
+```ruby 
+require 'delayed_job'
+
+# In delayjob initializer, add like so: Delayed::Worker.plugins << DelayedJob::XyzPlugin 
+module DelayedJob
+  class XyzPlugin < Delayed::Plugin
+
+    # worker = instance of Delayed::Worker
+    # job = instance of Delayed::Backend::ActiveRecord::Job
+    # job.payload_object - is an instance of the job class stored in handler column
+
+    callbacks do |lifecycle|
+      
+      lifecycle.before(:invoke_job) do |job, *args, &block|
+        # do something before invoking job
+      end
+
+      lifecycle.after(:perform) do |worker, job|
+       # do something after performing the job
+      end
+      
+    end
+    
+  end
+end
+```
