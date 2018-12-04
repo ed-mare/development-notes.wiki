@@ -34,7 +34,10 @@ class ParanoidNewsletterJob < NewsletterJob
     emails.each { |e| NewsletterMailer.deliver_text_to_email(text, e) }
   end
 
+  # If you need the job in perform, add a before callback and assign job  
+  # to an instance variable. i.e., @job is available in perform.
   def before(job)
+    @job = job
     record_stat 'newsletter_job/start'
   end
 
@@ -69,7 +72,7 @@ ActiveJob callbacks are:
 
 ### DelayJob callbacks != ActiveJob callbacks
 
-As of Rails 5.2.1 and DelayJob (4.1.3 active record), **after_perform** DOES NOT execute when an exception is thrown. DelayJob's **after** callback is superior because it's always called.
+As of Rails 5.2.1 and DelayJob (4.1.3 active record), **after_perform** DOES NOT execute when an exception is thrown. DelayJob's **after** callback is better because it's always called.
 
 ## Lifecycle 
 
@@ -131,6 +134,6 @@ Delayed::Worker.queue_attributes = {
   default: { priority: 5 },
   foo: { priority: 1 },
   bar: { priority: 2 },
-  bad: { priority: 3 }
+  baz: { priority: 3 }
 }
 ```
