@@ -1,11 +1,11 @@
 ##  Articles 
 
 * [DelayedJob Github](https://github.com/collectiveidea/delayed_job#hooks)
-* [Salsify: Delayed Job Callbacks and Hooks](https://www.salsify.com/blog/engineering/delayed-jobs-callbacks-and-hooks-in-rails)
+* [Salsify: DelayedJob Callbacks and Hooks](https://www.salsify.com/blog/engineering/delayed-jobs-callbacks-and-hooks-in-rails)
 
 ## Order of Execution
 
-### DelayJob
+### DelayedJob
 
 The order of callback calls for a **successful** job execution is:
 
@@ -70,15 +70,15 @@ ActiveJob callbacks are:
 * after_perform
 * around_perform
 
-### DelayJob callbacks != ActiveJob callbacks
+### DelayedJob callbacks != ActiveJob callbacks
 
-As of Rails 5.2.1 and DelayJob (4.1.3 active record), **after_perform** DOES NOT execute when an exception is thrown. DelayJob's **after** callback is better because it's always called.
+As of Rails 5.2.1 and DelayedJob (4.1.3 active record), **after_perform** DOES NOT execute when an exception is thrown. DelayedJob's **after** callback is better because it's always called.
 
 ## Lifecycle 
 
-* [DelayJob Lifecycle](https://www.rubydoc.info/github/collectiveidea/delayed_job/Delayed/Lifecycle)
+* [DelayedJob Lifecycle](https://www.rubydoc.info/github/collectiveidea/delayed_job/Delayed/Lifecycle)
 
-Global hooks can be added with DelayJob plugins. Events are:
+Global hooks can be added with DelayedJob plugins. Events are:
 
 ```ruby 
 EVENTS =
@@ -98,7 +98,7 @@ Example:
 ```ruby 
 require 'delayed_job'
 
-# In delayjob initializer, add like so: Delayed::Worker.plugins << DelayedJob::XyzPlugin 
+# In delayedjob initializer, add like so: Delayed::Worker.plugins << DelayedJob::XyzPlugin 
 module DelayedJob
   class XyzPlugin < Delayed::Plugin
 
