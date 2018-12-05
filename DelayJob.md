@@ -1,6 +1,6 @@
 ##  Articles 
 
-* [DelayJob Github](https://github.com/collectiveidea/delayed_job#hooks)
+* [DelayedJob Github](https://github.com/collectiveidea/delayed_job#hooks)
 * [Salsify: Delayed Job Callbacks and Hooks](https://www.salsify.com/blog/engineering/delayed-jobs-callbacks-and-hooks-in-rails)
 
 ## Order of Execution
