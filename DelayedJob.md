@@ -137,3 +137,32 @@ Delayed::Worker.queue_attributes = {
   baz: { priority: 3 }
 }
 ```
+
+## Commands
+
+[Delayed::Worker docs](https://www.rubydoc.info/github/collectiveidea/delayed_job/Delayed/Worker)
+
+```ruby 
+# execute one job 
+Delayed::Job.find(x).invoke_job
+
+# work off all jobs 
+Delayed::Worker.new.work_off
+
+# execute n jobs
+Delayed::Worker.new.work_off(n)
+
+# execute specific jobs with proc
+Delayed::Worker.delay_jobs = ->(job) {
+  job.run_at && job.run_at > Time.now.utc
+}
+
+# Delay all jobs. Jobs get queued.
+Delayed::Worker.delay_jobs = true
+
+# Immediately execute jobs.
+Delayed::Worker.delay_jobs = false
+
+# Get last job 
+Delayed::Job.last
+```
