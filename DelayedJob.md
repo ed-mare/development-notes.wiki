@@ -152,6 +152,9 @@ Delayed::Worker.new.work_off
 # execute n jobs
 Delayed::Worker.new.work_off(n)
 
+# only specific queues
+Delayed::Worker.new(queues: ['my_queue']).work_off
+
 # execute specific jobs with proc
 Delayed::Worker.delay_jobs = ->(job) {
   job.run_at && job.run_at > Time.now.utc
