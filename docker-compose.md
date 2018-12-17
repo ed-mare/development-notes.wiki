@@ -25,6 +25,16 @@ This adds the following to /etc/hosts **inside the foo container**:
 
 Aliases (alternative hostnames) for this service on the network. Other containers on the same network can use either the service name or this alias to connect to one of the service’s containers.
 
+```
+test_db:
+    image: postgres:9.6.3
+    ports:
+      - 5751:5432
+    networks:
+      default:
+        aliases:
+          - someothername 
+```
 
 ## Troubleshooting 
 
