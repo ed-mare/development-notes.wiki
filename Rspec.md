@@ -10,7 +10,7 @@ expect(a).to be == b  # passes if a == b
 expect(a).to eq(b)    # passes if a == b
 
 # is subclass 
-expect(x).to be < ParentClass
+expect(x.class).to be < ParentClass
 
 # responds to 
 expect(x).to respond_to(:timed_out?)
