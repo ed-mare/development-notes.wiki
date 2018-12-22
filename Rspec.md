@@ -3,6 +3,8 @@
 * [Equality Matchers](https://relishapp.com/rspec/rspec-expectations/v/3-8/docs/built-in-matchers/equality-matchers)
 * [Spies](https://relishapp.com/rspec/rspec-mocks/docs/basics/spies)
 
+## Matchers
+
 ```ruby 
 # equality
 expect(a).to equal(b) # passes if a.equal?(b)
@@ -28,4 +30,79 @@ expect { raise StandardError, "my message" }.to raise_error.with_message(/my mes
 # logs something
 expect(logger).to receive(:info).with(/foobar/)
 some_action_that_logs_here()
+```
+
+## Support 
+
+```ruby 
+# rails_helper.rb
+
+# Add spec helpers, matchers, shared_contexts, shared_examples in spec/support dir
+Dir[Rails.root.join('spec/support/**/*.rb')].each { |f| require f }
+
+RSpec.configure do |config|
+   ...
+   # include helpers used in most tests here
+   config.include FactoryBot::Syntax::Methods
+   config.include Helpers::EnvVariables
+   ...
+end 
+```
+
+Shared Context [(Docs)](https://relishapp.com/rspec/rspec-core/docs/example-groups/shared-context)
+
+```ruby 
+# spec/support/shared_context/foo_examples.rb
+RSpec.shared_context 'foo examples' do
+
+  let(:foo) { 1 }
+  let(:bar) { 2 }
+
+   def foobar 
+     return 'baz'
+   end 
+
+end 
+
+
+# spec/foo_spec.rb
+require 'rails_helper'
+RSpec.describe Foo do
+
+  include_context 'foo examples'
+
+  describe '.something' do 
+     it 'returns a number' do 
+       expect(Foo.something).to eq(bar)
+     end 
+  end
+
+end  
+```
+
+Shared Example
+
+```ruby 
+
+# spec/support/shared_examples/has_title.rb
+shared_examples_for 'HasTitle' do |factory_type, expected_title_attr|
+  let(:factory_type) { factory_type }
+
+  describe '.has_title' do 
+    it 'assigns something' do 
+       record = build(factory_type)
+       expect(record.class.title_attribute).to eq(expected_title_attr)    
+     end 
+  end 
+
+  # ... 
+end 
+
+# spec/mymodel.rb 
+require 'rails_helper'
+RSpec.describe MyModel, type: :model do
+  # ...
+  it_behaves_like 'HasTitle', :my_model, :title
+  # ...
+end 
 ```
