@@ -80,7 +80,7 @@ RSpec.describe Foo do
 end  
 ```
 
-Shared Example
+Shared Example [(Docs)](https://relishapp.com/rspec/rspec-core/v/3-8/docs/example-groups/shared-examples)
 
 ```ruby 
 
