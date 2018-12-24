@@ -71,7 +71,7 @@ Shoulda::Matchers.configure do |config|
 end
 ```
 
-Shared Context [(Docs)](https://relishapp.com/rspec/rspec-core/docs/example-groups/shared-context)
+### Shared Context [(Docs)](https://relishapp.com/rspec/rspec-core/docs/example-groups/shared-context)
 
 ```ruby 
 # spec/support/shared_context/foo_examples.rb
@@ -102,7 +102,7 @@ RSpec.describe Foo do
 end  
 ```
 
-Shared Example [(Docs)](https://relishapp.com/rspec/rspec-core/v/3-8/docs/example-groups/shared-examples)
+### Shared Example [(Docs)](https://relishapp.com/rspec/rspec-core/v/3-8/docs/example-groups/shared-examples)
 
 ```ruby 
 
@@ -127,4 +127,22 @@ RSpec.describe MyModel, type: :model do
   it_behaves_like 'HasTitle', :my_model, :title
   # ...
 end 
+```
+
+## Stubbing 
+
+### Typhoeus 
+
+[Typhoeus Stubbing (bottom of page)](https://github.com/typhoeus/typhoeus)
+
+```ruby 
+response = Typhoeus::Response.new(code: 200, body: "{'name' : 'paul'}")
+Typhoeus.stub(/example/).and_return(response)
+Typhoeus.get("www.example.com") == response #=> true
+
+# You may also specify an array for the stub to return sequentially.
+
+Typhoeus.stub('www.example.com').and_return([response1, response2])
+Typhoeus.get('www.example.com') == response1 #=> true
+Typhoeus.get('www.example.com') == response2 #=> true
 ```
