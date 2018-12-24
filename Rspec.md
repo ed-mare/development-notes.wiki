@@ -15,6 +15,9 @@ expect(a).to eq(b)    # passes if a == b
 # is subclass 
 expect(x.class).to be < ParentClass
 
+# is instance of 
+expect(o).to be_an_instance_of(MyClass)
+
 # responds to 
 expect(x).to respond_to(:timed_out?)
 
@@ -24,6 +27,9 @@ expect(10).not_to be_between(1, 10).exclusive
 
 # error 
 expect { raise StandardError, "my message" }.to raise_error.with_message(/my mess/)
+
+# change
+expect { SomeJob.perform_later(user.id) }.to change(Delayed::Job, :count).by(1)
 
 # SPIES 
 
@@ -35,7 +41,15 @@ some_action_that_logs_here()
 ## Support 
 
 ```ruby 
-# rails_helper.rb
+# file - rails_helper.rb
+
+require 'spec_helper'
+require 'shoulda/matchers'
+require 'database_cleaner'
+
+ENV['RAILS_ENV'] ||= 'test'
+require File.expand_path('../../config/environment', __FILE__)
+require 'rspec/rails'
 
 # Add spec helpers, matchers, shared_contexts, shared_examples in spec/support dir
 Dir[Rails.root.join('spec/support/**/*.rb')].each { |f| require f }
@@ -47,6 +61,14 @@ RSpec.configure do |config|
    config.include Helpers::EnvVariables
    ...
 end 
+
+# https://github.com/thoughtbot/shoulda-matchers
+Shoulda::Matchers.configure do |config|
+ config.integrate do |with|
+   with.test_framework :rspec
+   with.library :rails
+ end
+end
 ```
 
 Shared Context [(Docs)](https://relishapp.com/rspec/rspec-core/docs/example-groups/shared-context)
