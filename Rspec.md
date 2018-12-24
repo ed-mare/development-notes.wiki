@@ -136,6 +136,9 @@ end
 [Typhoeus Stubbing (bottom of page)](https://github.com/typhoeus/typhoeus)
 
 ```ruby 
+# *** Be sure to add the following
+before(:each) { Typhoeus::Expectation.clear }
+
 response = Typhoeus::Response.new(code: 200, body: "{'name' : 'paul'}")
 Typhoeus.stub(/example/).and_return(response)
 Typhoeus.get("www.example.com") == response #=> true
