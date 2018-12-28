@@ -8,5 +8,5 @@ The NULLS FIRST and NULLS LAST options can be used to determine whether nulls ap
 
 ```sql
 # Sort so null values come last
-entry_vote_caches.score IS NULL, entry_vote_caches.score DESC
+mytable.score IS NULL, mytable.score DESC
 ```
