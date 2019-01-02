@@ -149,3 +149,33 @@ Typhoeus.stub('www.example.com').and_return([response1, response2])
 Typhoeus.get('www.example.com') == response1 #=> true
 Typhoeus.get('www.example.com') == response2 #=> true
 ```
+
+## Examples
+
+### Mailer
+
+```ruby 
+RSpec.describe MyMailer, type: :mailer do
+
+  # REMEMBER:
+  # type: :mailer clears out deliveries for you so there is no 
+  # need for ActionMailer::Base.deliveries.clear or 
+  # ActionMailer::Base.deliveries = [] on before/after hooks.
+
+  describe "something" do
+    let(:user) { create(:user) }
+    let(:mail) { MyMailer.something(user.id) }
+
+    it "renders the headers" do
+      expect(mail.subject).to eq("The expected subject here")
+      expect(mail.to).to eq([user.email])
+      expect(mail.from).to eq([mycompany@foo.com])
+    end
+
+    it "renders the body" do
+      expect(mail.body.encoded).to match("Hello #{user.first_name}")
+      expect(mail.body.encoded).to match(/This is a mailer sent to you/)
+    end
+  end
+end 
+```
