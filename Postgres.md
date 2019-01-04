@@ -10,3 +10,29 @@ The NULLS FIRST and NULLS LAST options can be used to determine whether nulls ap
 # Sort so null values come last
 mytable.score IS NULL, mytable.score DESC
 ```
+
+## Case Sensitivity
+
+[Strings are case sensitive.](https://makandracards.com/makandra/41768-case-sensitivity-in-postgresql) Workarounds:
+
+- use the citext extension
+- use ILIKE instead of LIKE
+- add an index on lower(email) and use rails downcast() or Postgres lower() to convert input to lowercase.
+- don't use Postgres lower() on the column itself, bad performance! i.e, where lower(title) = 'foo'
+
+```ruby
+# Rails migrations with citest
+class CreateUsers < ActiveRecord::Migration[5.1]
+  def change
+    enable_extension 'citext'
+
+    create_table :users do |t|
+      t.citext :first_name, null: false
+      t.citext :last_name, null: false
+      t.citext :email, null: false
+      t.timestamps
+    end
+    add_index :users, [:first_name, :last_name, :email], unique: true
+  end
+end
+```
