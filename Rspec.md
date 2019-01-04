@@ -150,6 +150,51 @@ Typhoeus.get('www.example.com') == response1 #=> true
 Typhoeus.get('www.example.com') == response2 #=> true
 ```
 
+## Database Cleaner 
+
+* [Rspec, factorybot, database cleaner with threads issues](https://stackoverflow.com/questions/42544541/database-empty-in-new-thread-process-testing-with-rspec-factory-girl)
+
+```ruby
+# rails_helper.rb 
+config.before(:suite) do
+    DatabaseCleaner.strategy = :transaction
+    DatabaseCleaner.clean_with(:truncation)
+  end
+
+  config.around(:each) do |example|
+    if example.metadata[:bypass_cleaner]
+      example.run
+    else
+      DatabaseCleaner.cleaning do
+        example.run
+      end
+    end
+  end
+
+# skip database cleaner for tests that may have issues 
+# with it (i.e., threads).
+
+it 'uses optimistic locking', bypass_cleaner: true do
+  DatabaseCleaner.clean
+   blog = create(:blog)
+
+   threads = []
+   for i in 1..5 do
+     threads.push(
+       Thread.new(i, blog) do |i, blog|
+         ActiveRecord::Base.connection_pool.with_connection {
+           blog.vote(i.even?)
+         }
+       end
+      )
+   end
+   threads.each {|t| t.join }
+    
+   # assertions here
+end 
+
+```
+
 ## Examples
 
 ### Mailer
