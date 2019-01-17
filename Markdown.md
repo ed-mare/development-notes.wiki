@@ -114,6 +114,8 @@ line is part of the quote.
 
 ### Source Code
 
+` ```javascript code here ``` `
+
 ```javascript
 Render: function () {
   Return (
@@ -124,6 +126,22 @@ Render: function () {
     </div>
   );
 }
+```
+
+` ```ruby code here ``` `
+
+```ruby 
+a = [4,6,7,5]  # simple array declaration 
+a.length     # => 4
+a.rotate     # => [6, 7, 5, 4]
+a.sort      # => [4, 5, 6, 7]
+a.sort.reverse  # => [7, 6, 5, 4]
+```
+
+` ```shell code here ``` `
+
+```shell 
+sudo chown -R me:group my folder
 ```
 
 ### Sequence
