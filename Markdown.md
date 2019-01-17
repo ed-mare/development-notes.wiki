@@ -98,6 +98,10 @@ line is part of the quote.
 
 ### Horizontal Line
 
+```
+--------
+```
+
 --------
 
 ### Image
