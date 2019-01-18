@@ -3,7 +3,7 @@
 - [Docker Overview](https://docs.docker.com/engine/docker-overview/#docker-architecture)
 - [** AUFS file system](https://docs.docker.com/v17.09/engine/userguide/storagedriver/aufs-driver/)
 - [Docker Container's Filesystem demystified](https://medium.com/@nagarwal/docker-containers-filesystem-demystified-b6ed8112a04a)
-- [Volumes and Mounting Host Directories](https://www.digitalocean.com/community/tutorials/how-to-work-with-docker-data-volumes-on-ubuntu-14-04)
+- [Volumes and Mounting Host Directories](https://docs.docker.com/storage/volumes/)
 
 ## CLI
 
