@@ -38,6 +38,11 @@ free -h
 # CPU info (Ubuntu)
 cat /proc/cpuinfo | grep processor | wc -l
 
+# Environment variables 
+printenv # all in current environment
+printenv LOG_LEVEL # => debug
+env # all environment variables in the shell
+
 # NETWORK
 
 ifconfig
