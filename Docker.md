@@ -5,6 +5,11 @@
 - [Docker Container's Filesystem demystified](https://medium.com/@nagarwal/docker-containers-filesystem-demystified-b6ed8112a04a)
 - [Volumes and Mounting Host Directories](https://docs.docker.com/storage/volumes/)
 
+## Dockerignore 
+
+- https://docs.docker.com/engine/reference/builder/#dockerignore-file
+- [Differences between gitignore and dockerignore](https://zzz.buzz/2018/05/23/differences-of-rules-between-gitignore-and-dockerignore/)
+
 ## CLI
 
 https://docs.docker.com/engine/reference/commandline/cli/
