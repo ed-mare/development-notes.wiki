@@ -76,6 +76,9 @@ git reset --hard HEAD^ <file>
 
 # recover files accidentally deleted that have been pushed
 git checkout <last commit with files>^ -- <path to deleted folder or file>
+
+# checkout old revision 
+git checkout <revision> <file>
 ```
 
 #### Delete
