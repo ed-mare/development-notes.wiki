@@ -224,3 +224,25 @@ RSpec.describe MyMailer, type: :mailer do
   end
 end 
 ```
+
+## Rake
+
+```ruby  
+namespace :testing do
+
+  # exclusion example 
+  desc 'Backend CI tests (rake testing:backend)'
+  RSpec::Core::RakeTask.new('backend') do |t|
+     t.rspec_opts = ['-Ilib', '--format documentation', '--color']
+     t.pattern = Dir.glob('spec/*').reject { |path| ['spec/system', 'spec/requests'].include?(path) }
+  end
+
+  # inclusion example
+  desc 'Frontend CI tests (rake testing:frontend)'
+  RSpec::Core::RakeTask.new('frontend') do |t|
+     t.rspec_opts = ['-Ilib', '--format documentation', '--color']
+     t.pattern = ['spec/{system,controllers,requests,views}/**/*.rb']
+  end
+
+end
+```
