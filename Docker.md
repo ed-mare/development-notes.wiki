@@ -145,6 +145,13 @@ docker rm $(docker ps -a -q -f "name=reactexamples_web_run* ")
 # many partial names with or piped
 docker rm $(docker ps -a -q -f "name=small|sleepy|cranky|suspicious|stoic|admiring")
 
+# Filtering with reference would give:
+docker images --filter=reference='busy*:*libc'
+
+# REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
+# busybox             uclibc              e02e811dd08f        5 weeks ago         1.09 MB
+# busybox             glibc               21c16b6787c6        5 weeks ago         4.19 MB
+
 # Delete exited containers
 docker rm $(docker ps -q -f "status=exited")
 ```
