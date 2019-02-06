@@ -42,6 +42,7 @@ cat /proc/cpuinfo | grep processor | wc -l
 printenv # all in current environment
 printenv LOG_LEVEL # => debug
 env # all environment variables in the shell
+echo $MY_ENV_VAR
 
 # NETWORK
 
