@@ -176,3 +176,7 @@ docker volume rm $(docker volume ls -qf dangling=true)
 sudo -i
 truncate -s 0 /var/lib/docker/containers/*/*-json.log
 ```
+
+## Troubleshooting
+
+- If an image built moments ago and starts to fail to build (i.e., can't install package, can't install gem), delete image and all layers and start from fresh. 
