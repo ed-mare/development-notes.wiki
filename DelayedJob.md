@@ -168,7 +168,4 @@ Delayed::Worker.delay_jobs = false
 
 # Get last job 
 Delayed::Job.last
-
-# Run specific job 
-Delayed::Job.find(x).run
 ```
