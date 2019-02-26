@@ -143,7 +143,10 @@ Delayed::Worker.queue_attributes = {
 [Delayed::Worker docs](https://www.rubydoc.info/github/collectiveidea/delayed_job/Delayed/Worker)
 
 ```ruby 
-# execute one job 
+# execute specific job and remove job afterwards
+Delayed::Worker.new.run( Delayed::Job.find(x) ) 
+
+# execute specific job but not remove job 
 Delayed::Job.find(x).invoke_job
 
 # work off all jobs 
