@@ -153,9 +153,13 @@ ssh -vvvT -p 443 git@ssh.github.com
 
 ##### Getting 'object file ... is empty ... (is corrupt)'
 
+Note - it seems to be caused by Atom editor &mdash; after a commit is made and the editor is reopened with changes tabs open???
+
+```shell
 error: object file .git/objects/a4/3659000b259a8914e4088b7ce743e27f25b590 is empty
 error: object file .git/objects/a4/3659000b259a8914e4088b7ce743e27f25b590 is empty
 fatal: loose object a43659000b259a8914e4088b7ce743e27f25b590 (stored in .git/objects/a4/3659000b259a8914e4088b7ce743e27f25b590) is corrupt
+```
 
 FIRST make a copy of your directory. Then run:
 
