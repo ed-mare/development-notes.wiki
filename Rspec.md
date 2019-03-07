@@ -36,6 +36,10 @@ expect { SomeJob.perform_later(user.id) }.to change(Delayed::Job, :count).by(1)
 # logs something
 expect(logger).to receive(:info).with(/foobar/)
 some_action_that_logs_here()
+
+# ASSOCIATION LOAD
+expect(record.association(:name).loaded?).to eq(false) 
+
 ```
 
 ## Support 
