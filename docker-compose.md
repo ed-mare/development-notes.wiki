@@ -1,3 +1,32 @@
+## Logs 
+
+- [Article: Log rotation for docker containers](https://medium.freecodecamp.org/how-to-setup-log-rotation-for-a-docker-container-a508093912b2)
+- https://docs.docker.com/compose/compose-file/#logging
+
+You can specify the log driver and options in docker-compose. `json-file` driver (docker default) offers rolling log options. [Logging drivers](https://docs.docker.com/config/containers/logging/configure/) have different options.
+
+```yaml
+services:
+  some-service:
+    image: some-service
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "200k"
+        max-file: "10"
+``` 
+
+AWS has its own [driver which logs to Amazon Cloud Watch](https://docs.docker.com/config/containers/logging/awslogs/). Log entries can be retrieved through the AWS Management Console or the AWS SDKs and Command Line Tools. To use the awslogs driver as the default logging driver, set the log-driver and log-opt keys to appropriate values in the daemon.json file, which is located in /etc/docker/
+
+```json 
+{
+  "log-driver": "awslogs",
+  "log-opts": {
+    "awslogs-region": "us-east-1"
+  }
+}
+```
+
 ## Hosts 
 
 ### [extra_hosts](https://docs.docker.com/compose/compose-file/#extra_hosts )
