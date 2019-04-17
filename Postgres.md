@@ -1,3 +1,10 @@
+## Frequently Used Queries 
+
+```sql
+# change user's password
+ALTER USER user_name WITH PASSWORD 'new_password';
+```
+
 ## Order
 
 ### Nulls first/Nulls Last
