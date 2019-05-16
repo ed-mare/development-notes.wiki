@@ -1,5 +1,3 @@
-# Unix
-
 - Good! http://www.tldp.org/LDP/abs/html/io-redirection.html
 
 ## Command Syntax
