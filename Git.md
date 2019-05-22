@@ -123,6 +123,9 @@ git push origin master
 
 ```shell 
 git log --follow -p -- file
+
+# last ten edits to file
+git log -n 10 path/to/file
 ``` 
 
 ### Remote Origin Url
