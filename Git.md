@@ -126,6 +126,9 @@ git log --follow -p -- file
 
 # last ten edits to file
 git log -n 10 path/to/file
+
+# Then view the file 
+git show <rev> /path/to/file
 ``` 
 
 ### Remote Origin Url
