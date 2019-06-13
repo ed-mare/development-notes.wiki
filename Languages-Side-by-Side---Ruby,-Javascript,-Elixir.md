@@ -399,6 +399,11 @@ Foo.new.respond_to?(:qux) # false (private method)
 Foo.new.respond_to?(:qux, true) # true
 Foo.respond_to?(:baz) # true
 
+# Check if Class defined 
+defined? Bar # => nil 
+class Bar; end 
+defined? Bar # => "constant"
+
 # Because there is no Boolean type...
 !!foo == foo  # will tell you if it's true or false
 ```
@@ -500,6 +505,15 @@ console.log(a instanceof Array); // true
 
 console.log(d instanceof Number); // false! NOTE: not created with new Number(x)
 console.log(e instanceof Number); // true! NOTE: Safer to use typeof num === 'number'
+```
+
+Check if variable is defined...
+
+```javascript
+if (typeof SomeLib !== 'undefined') { 
+// ...
+}
+
 ```
 
 ### Number
