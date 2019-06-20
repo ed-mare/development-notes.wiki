@@ -30,8 +30,10 @@ uname -a
 # Ubuntu version (lsb -> linux standard base)
 lsb_release -a
 
-# Memory usage (Ubuntu)
+# Memory usage (Ubuntu) See https://www.binarytides.com/linux-command-check-memory-usage/
 free -h
+cat /proc/meminfo  # more details than free
+vmstat -s # good layout of stats
 
 # CPU info (Ubuntu)
 cat /proc/cpuinfo | grep processor | wc -l
