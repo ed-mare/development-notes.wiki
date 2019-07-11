@@ -15,3 +15,27 @@ aws s3 ls --profile account2
 ``` 
 
 If you name a profile to be **default** it will become default profile i.e. when no --profile param in the command.
+
+## ECR Credentials 
+
+https://github.com/awslabs/amazon-ecr-credential-helper#Configuration
+https://www.youtube.com/watch?v=ed6Nxpe0a6E (good tutorial)
+
+To install:
+
+```shell 
+sudo yum install amazon-ecr-credential-helper
+
+# Debian 
+sudo apt update
+sudo apt install amazon-ecr-credential-helper
+```
+Place the docker-credential-ecr-login binary on your PATH and set the contents of your `~/.docker/config.json` file to be:
+
+```json
+{
+	"credsStore": "ecr-login"
+}
+```
+
+This configures the Docker daemon to use the credential helper for all Amazon ECR registries instead of `~/.docker/config.json` which stores credentials in the clear.
