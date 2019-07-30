@@ -79,6 +79,9 @@ git checkout <last commit with files>^ -- <path to deleted folder or file>
 
 # checkout old revision 
 git checkout <revision> <file>
+
+# Amending the most recent unpushed commit message
+git commit --amend -m "New commit message"
 ```
 
 #### Delete
