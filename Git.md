@@ -71,7 +71,10 @@ git reset <file>
 # or...
 git rm --cached <file>
 
-# remove last commit that hasn't been pushed yet
+# remove last unpushed commit and keep changes
+git reset --soft HEAD~1 <file>
+
+# remove last unpushed commit and discard changes
 git reset --hard HEAD^ <file>
 
 # recover files accidentally deleted that have been pushed
