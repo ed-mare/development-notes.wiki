@@ -96,12 +96,15 @@ stat <file>
 # Line count
 wc -l <filename>
 
-# find size of folder recursively
-du -sh <path to folder>
+# largest folders including the sub-directories
+du -sh <path to folder>/*
 
-# find biggest folders
-du -sh /* | sort -hr | head -n10
-du -sh /* | sort -h # or this
+# largest folders including the sub-directories recursively (linux only? not osx)
+du -Sh <path to folder>
+
+# largest folders including the sub-directories sorted by size
+du -sh <path to folder>/* | sort -hr | head -n10 # or -10, no -h on osx
+du -sh <path to folder>/* | sort -h # or this
 
 # find a file with wildcarding
 find <dir> -name \*maybe\* -print
