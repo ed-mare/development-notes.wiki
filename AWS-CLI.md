@@ -1,3 +1,11 @@
+## Install/Upgrade CLI
+
+Install:
+`sudo pip3 install awscli`
+
+Upgrade:
+`sudo pip install --upgrade awscli`
+
 ## Profile 
 
 - https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html#cli-multiple-profiles
