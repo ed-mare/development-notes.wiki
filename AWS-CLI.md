@@ -1,5 +1,7 @@
 ## Install/Upgrade CLI
 
+https://docs.aws.amazon.com/cli/latest/userguide/install-linux.html
+
 Install:
 `sudo pip3 install awscli`
 
