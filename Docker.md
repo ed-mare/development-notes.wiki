@@ -22,6 +22,9 @@ docker --help
 # Show all images.
 docker images -a
 
+# View contents of an image. 
+docker run -it --rm <image>:<tag> /bin/sh
+
 # Show containers
 docker ps # running
 docker ps -a   # all containers
