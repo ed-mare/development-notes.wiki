@@ -22,10 +22,10 @@ mytable.score IS NULL, mytable.score DESC
 
 [Strings are case sensitive.](https://makandracards.com/makandra/41768-case-sensitivity-in-postgresql) Workarounds:
 
-- use the citext extension (It requires superuser to install and you have to install per database - CREATE EXTENSION IF NOT EXISTS citext;)
-- use ILIKE instead of LIKE
-- add an index on lower(email) and use rails downcast() or Postgres lower() to convert input to lowercase.
-- don't use Postgres lower() on the column itself, bad performance! i.e, where lower(title) = 'foo'
+- Use the citext extension. It requires superuser to install and you have to install per database: `CREATE EXTENSION IF NOT EXISTS citext;` [Or install once by installing the extension in template1](https://stackoverflow.com/questions/42139274/postgres-create-extension-all-databases). Use if applying a unique index on a field with unknown character case (i.e., API Foobar, CSS, Hammer).
+- Use ILIKE instead of LIKE
+- Add an index on lower(email) and use rails downcast() or Postgres lower() to convert input to lowercase.
+- Don't use Postgres lower() on the column itself, bad performance! i.e, where lower(title) = 'foo'
 
 ```ruby
 # Rails migrations with citest
