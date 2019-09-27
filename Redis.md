@@ -29,3 +29,44 @@ get 'foo'
 # Sample Redis keys looking for big keys.
 redis-cli --bigkeys
 ```
+
+### Ruby / Rails 
+
+- [Rails Cache commands](https://api.rubyonrails.org/classes/ActiveSupport/Cache/Store.html)
+
+```ruby
+# Use rails cache interface (see link above)
+
+def something_cached 
+  Rails.cache.fetch(key, expires_in: 1.hour) do
+    "something"     
+  end
+end 
+
+# Or use redis client 
+
+redis = Rails.cache.redis
+
+redis.ping # => “PONG”
+redis.set 'foo', 50
+redis.get 'foo'
+redis.exists 'foo'
+redis.expire 'foo', 50
+redis.del(‘foo’)
+redis.ttl 'foo'
+redis.keys 
+redis.keys 'fo*' # pattern match 
+
+# Slow queries
+redis.slowlog('get', 25)
+
+# INFO
+redis.info 
+redis.info["connected_clients"] 
+redis.info["connected_slaves"]
+redis.info["used_memory_human"] # good one
+redis.info(:commandstats)
+
+# Flush all data
+redis.flushall
+```
