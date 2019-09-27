@@ -30,7 +30,7 @@ get 'foo'
 ### Commands
 
 ```shell
-# Sample Redis keys looking for big keys.
+# Sample Redis keys looking for big keys. GOOD!
 redis-cli --bigkeys
 ```
 
@@ -69,8 +69,10 @@ redis.exists 'foo'
 redis.expire 'foo', 50
 redis.del(‘foo’)
 redis.ttl 'foo'
-redis.keys 
+redis.keys # ['foo', 'bar', ...]
 redis.keys 'fo*' # pattern match 
+redis.memory(:usage, 'foo') # GOOD! => 2739 (bytes)
+redis.debug(:object, 'foo') # GOOD! =>  "Value at:0x7fc4a82665d0 refcount:1 encoding:raw serializedlength:2665 lru:9274616 lru_seconds_idle:4486"
 
 # Slow queries
 redis.slowlog('get', 25)
@@ -79,7 +81,7 @@ redis.slowlog('get', 25)
 redis.info 
 redis.info["connected_clients"] 
 redis.info["connected_slaves"]
-redis.info["used_memory_human"] # good one
+redis.info["used_memory_human"] # GOOD! => "857.85K"
 redis.info(:commandstats)
 
 # Flush all data
