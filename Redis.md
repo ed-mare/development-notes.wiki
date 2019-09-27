@@ -35,6 +35,17 @@ redis-cli --bigkeys
 - [ActiveSupport::Cache::Store commands](https://api.rubyonrails.org/classes/ActiveSupport/Cache/Store.html)
 
 ```ruby
+# Configure redis cache store in rails 
+
+# (development.rb) redis_cache_store is new in 5.2
+config.cache_store = :redis_cache_store, { 
+   url: "redis://redis:6379/0",
+   connect_timeout: 0.5,
+   read_timeout: 0.5,
+   write_timeout: 1,
+   reconnect_attempts: 0
+}
+
 # Use rails cache interface (see link above)
 
 def something_cached 
