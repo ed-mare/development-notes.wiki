@@ -32,7 +32,7 @@ redis-cli --bigkeys
 
 ### Ruby / Rails 
 
-- [Rails Cache commands](https://api.rubyonrails.org/classes/ActiveSupport/Cache/Store.html)
+- [ActiveSupport::Cache::Store commands](https://api.rubyonrails.org/classes/ActiveSupport/Cache/Store.html)
 
 ```ruby
 # Use rails cache interface (see link above)
