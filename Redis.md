@@ -1,6 +1,10 @@
 - [Command Reference](https://redis.io/commands)
 - [Clients for Languages](https://redis.io/clients)
 
+## Tools 
+
+- [Dockerfile (image) for debugging Redis](https://github.com/ed-mare/docker-debug/tree/master/redis)
+
 ## Redis-cli
 
 - [Usage](https://redis.io/topics/rediscli)
