@@ -78,11 +78,13 @@ redis.debug(:object, 'foo') # GOOD! =>  "Value at:0x7fc4a82665d0 refcount:1 enco
 redis.slowlog('get', 25)
 
 # INFO
+# https://scalegrid.io/blog/6-crucial-redis-monitoring-metrics/
+
 redis.info 
 redis.info["connected_clients"] 
 redis.info["connected_slaves"]
 redis.info["used_memory_human"] # GOOD! => "857.85K"
-redis.info(:commandstats)
+redis.info(:commandstats) # GOOD METRICS!
 
 # Flush all data
 redis.flushall
