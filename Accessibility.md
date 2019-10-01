@@ -1,10 +1,12 @@
 ## Images 
 
 ### Decorative Images 
-https://www.w3.org/WAI/tutorials/images/decorative/
+- https://www.w3.org/WAI/tutorials/images/decorative/
+- https://www.oomphinc.com/notes/2019/01/images-alt-tags-out-loud-experience-oomph-inc/
 
 ```html 
-<img src="topinfo_bg.png" alt="">
+# empty alt and aria-hidden is best (see oomphinc link). 
+<img src="topinfo_bg.png" alt="" aria-hidden="true" />
 
 # role="presentation" is not as widely supported as using a 
 # null alt attribute.
