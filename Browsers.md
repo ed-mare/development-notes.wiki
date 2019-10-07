@@ -9,7 +9,8 @@
 ## Features
 
 - [CanIUse](http://caniuse.com) - Support of front-end web technologies on desktop and mobile web: browsers.
-- [HTML5Please](https://html5please.com/) - Look up HTML5, CSS3, etc features, know if they are ready for use, and if so find out how you should use them – with polyfills, fallbacks or as they are- [ECMAScript Compatibility Table](https://kangax.github.io/compat-table/es6/)
+- [HTML5Please](https://html5please.com/) - Look up HTML5, CSS3, etc features, know if they are ready for use, and if so find out how you should use them – with polyfills, fallbacks or as they are
+- [ECMAScript Compatibility Table](https://kangax.github.io/compat-table/es6/)
 - [BrowserScope](http://www.browserscope.org/?category=network&v=top) - network (i.e., max connections)  and security features of browsers.
 
 ## Testing
