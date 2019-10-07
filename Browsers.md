@@ -49,4 +49,4 @@ end
 ```
 
 4. Once a box is created, it can be opened directly in VirtualBox or with Vagrant.
-5. To replace with new one, download new box, run vagrant destroy and then vagrant up.
+5. To replace a vagrant box with new one: Download new box, run vagrant destroy and then vagrant up.
