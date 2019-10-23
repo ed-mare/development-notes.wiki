@@ -161,8 +161,16 @@ docker rm $(docker ps -q -f "status=exited")
 #### Cleanup images
 
 ``` shell
-# Delete dangling (unused/untagged <none>) images
+# Delete dangling (untagged <none>) images
 docker rmi $(docker images -q -f "dangling=true")
+docker image prune # does same as above 
+
+# Docker prune with -a flag removes unused and dangling images.
+# https://docs.docker.com/config/pruning/
+docker image prune -a 
+
+# Remove images created more than 24h ago.
+docker image prune -a  -filter "until=24h"
 
 # CAREFUL remove all images
 docker rmi $(docker images -q)
