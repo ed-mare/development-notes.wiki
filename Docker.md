@@ -173,6 +173,9 @@ docker image prune -a
 # Remove images created more than 24h ago.
 docker image prune -a -filter "until=24h"
 
+# filter by name 
+docker images -a -q "foobar*"
+
 # CAREFUL remove all images
 docker rmi $(docker images -q)
 ```
