@@ -174,7 +174,7 @@ docker image prune -a
 docker image prune -a -filter "until=24h"
 
 # filter by name 
-docker images -a -q "foobar*"
+docker images -q "foobar*"
 
 # CAREFUL remove all images
 docker rmi $(docker images -q)
