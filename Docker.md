@@ -164,7 +164,7 @@ docker rm $(docker ps -q -f "status=exited")
 # Delete dangling (untagged <none>) images
 docker rmi $(docker images -q -f "dangling=true")
 docker image prune # does same as above
-docker image -f prune # no prompt
+docker image prune -f # no prompt
 
 # Docker prune with -a flag removes unused and dangling images.
 # https://docs.docker.com/config/pruning/
