@@ -3,6 +3,12 @@
 ```sql
 # change user's password
 ALTER USER user_name WITH PASSWORD 'new_password';
+
+# list databases - shows name and owner
+SELECT d.datname as "Name",
+pg_catalog.pg_get_userbyid(d.datdba) as "Owner"
+FROM pg_catalog.pg_database d
+ORDER BY 1;
 ```
 
 ## Order
