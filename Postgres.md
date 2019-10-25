@@ -44,6 +44,14 @@ SELECT nspname FROM pg_catalog.pg_namespace;
 
 # list tables in database schema
 SELECT table_name FROM information_schema.tables WHERE table_schema='public';
+
+# list schema, table, and table owner.
+select * from pg_tables where schemaname = 'schema';
+
+# ** show what current user can do to a table 
+SELECT grantee, privilege_type 
+FROM information_schema.role_table_grants 
+WHERE table_name='abuses'
 ```
 
 ## Order
