@@ -1,5 +1,7 @@
 ## Frequently Used Queries 
 
+http://www.postgresqltutorial.com
+
 ```sql
 # change user's password
 ALTER USER user_name WITH PASSWORD 'new_password';
@@ -10,9 +12,38 @@ pg_catalog.pg_get_userbyid(d.datdba) as "Owner"
 FROM pg_catalog.pg_database d
 ORDER BY 1;
 
+# list database users 
+SELECT usename FROM pg_user;
+
+# show what database user can do
+SELECT r.rolname, r.rolsuper, r.rolinherit,
+  r.rolcreaterole, r.rolcreatedb, r.rolcanlogin,
+  r.rolconnlimit, r.rolvaliduntil,
+  ARRAY(SELECT b.rolname
+        FROM pg_catalog.pg_auth_members m
+        JOIN pg_catalog.pg_roles b ON (m.roleid = b.oid)
+        WHERE m.member = r.oid) as memberof
+, r.rolreplication
+, r.rolbypassrls
+FROM pg_catalog.pg_roles r
+WHERE r.rolname !~ '^pg_'
+ORDER BY 1;
+
 # Show all tables with schema name and table owner.
 SELECT * FROM pg_catalog.pg_tables
 WHERE schemaname != 'pg_catalog' AND schemaname != 'information_schema';
+
+# List databases (names)
+SELECT datname FROM pg_database;
+
+# Show table details (max, min, numeric precision, data_type, etc.
+SELECT * FROM information_schema.COLUMNS WHERE TABLE_NAME = 'users'
+
+# list schemas for database
+SELECT nspname FROM pg_catalog.pg_namespace;
+
+# list tables in database schema
+SELECT table_name FROM information_schema.tables WHERE table_schema='public';
 ```
 
 ## Order
