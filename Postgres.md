@@ -10,6 +10,9 @@ pg_catalog.pg_get_userbyid(d.datdba) as "Owner"
 FROM pg_catalog.pg_database d
 ORDER BY 1;
 ```
+# Show all tables with schema name and table owner.
+SELECT * FROM pg_catalog.pg_tables
+WHERE schemaname != 'pg_catalog' AND schemaname != 'information_schema';
 
 ## Order
 
