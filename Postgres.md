@@ -36,6 +36,12 @@ WHERE schemaname != 'pg_catalog' AND schemaname != 'information_schema';
 # List databases (names)
 SELECT datname FROM pg_database;
 
+# Show database owners
+SELECT d.datname as "Name",
+pg_catalog.pg_get_userbyid(d.datdba) as "Owner"
+FROM pg_catalog.pg_database d
+ORDER BY 1;
+
 # Show table details (max, min, numeric precision, data_type, etc.
 SELECT * FROM information_schema.COLUMNS WHERE TABLE_NAME = 'users'
 
