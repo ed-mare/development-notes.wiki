@@ -22,3 +22,7 @@ SEO Keyword Explorers:
 
 * [https://trends.google.com/trends/?geo=US](https://trends.google.com/trends/?geo=US) (free)
 * [https://neilpatel.com/ubersuggest/](https://neilpatel.com/ubersuggest/) (free)
+
+Reddit, Facebook, Etc.
+
+* [Stats on Subreddits - # of subscribers, posts per day, comments per day, etc. per subreddit](https://subredditstats.com)
