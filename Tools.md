@@ -26,3 +26,7 @@ SEO Keyword Explorers:
 Reddit, Facebook, Etc.
 
 * [Stats on Subreddits - # of subscribers, posts per day, comments per day, etc. per subreddit](https://subredditstats.com)
+
+Google
+
+* Check if your pages are indexed by google: enter `site:yourdomain.com` into 
