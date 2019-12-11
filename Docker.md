@@ -5,6 +5,10 @@
 - [Docker Container's Filesystem demystified](https://medium.com/@nagarwal/docker-containers-filesystem-demystified-b6ed8112a04a)
 - [Volumes and Mounting Host Directories](https://docs.docker.com/storage/volumes/)
 
+## Tools 
+
+- [https://github.com/docker-slim/docker-slim](https://github.com/docker-slim/docker-slim)
+
 ## Dockerignore 
 
 - https://docs.docker.com/engine/reference/builder/#dockerignore-file
