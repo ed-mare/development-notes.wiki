@@ -8,6 +8,7 @@
 ## Tools 
 
 - [https://github.com/docker-slim/docker-slim](https://github.com/docker-slim/docker-slim)
+- [Docker Desktop for Mac and Windows](https://www.docker.com/products/docker-desktop)
 
 ## Dockerignore 
 
