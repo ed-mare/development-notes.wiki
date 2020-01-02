@@ -1,3 +1,9 @@
+## Resources
+
+* [Top Postgres Links of 2019](https://superhighway.dev/postgres-2019)
+* [Don't Do These Things In Postgres](https://wiki.postgresql.org/wiki/Don%27t_Do_This)
+* [Improve Performance of COUNT(*)](https://www.cybertec-postgresql.com/en/postgresql-count-made-fast/)
+
 ## Frequently Used Queries 
 
 http://www.postgresqltutorial.com
