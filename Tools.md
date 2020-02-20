@@ -12,6 +12,10 @@ Scan your security headers:
 
 * [https://securityheaders.com/](https://securityheaders.com/)
 
+Immuniweb Website Security Test (GDPR, PCI DSS, CSP, Security Headers, Cookies, Third Party)
+
+* [https://www.immuniweb.com/websec](https://www.immuniweb.com/websec)
+
 ### Marketing
 
 Test robots.txt:
