@@ -16,6 +16,10 @@ Immuniweb Website Security Test (GDPR, PCI DSS, CSP, Security Headers, Cookies, 
 
 * [https://www.immuniweb.com/websec](https://www.immuniweb.com/websec)
 
+Viewing Raw Content Security Policy Headers:
+
+* Use curl: `curl -I -X GET https://yoursite.com`
+
 ### Marketing
 
 Test robots.txt:
