@@ -1,3 +1,10 @@
+## Commands 
+
+```
+# rebuild and reload one container in a single step
+docker-compose up --detach --build <one service>
+```
+
 ## Logs 
 
 - [Article: Log rotation for docker containers](https://medium.freecodecamp.org/how-to-setup-log-rotation-for-a-docker-container-a508093912b2)
