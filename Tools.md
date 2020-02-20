@@ -35,6 +35,6 @@ Google
 
 * Check if your pages are indexed by google: enter `site:yourdomain.com` into 
 
-Fonts
+### Fonts
 
 * [https://google-webfonts-helper.herokuapp.com/fonts](https://google-webfonts-helper.herokuapp.com/fonts) generates different formats and CSS for Google web fonts (for self-hosting).
