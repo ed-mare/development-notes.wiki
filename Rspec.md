@@ -3,6 +3,8 @@
 * [Equality Matchers](https://relishapp.com/rspec/rspec-expectations/v/3-8/docs/built-in-matchers/equality-matchers)
 * [Spies](https://relishapp.com/rspec/rspec-mocks/docs/basics/spies)
 
+* [Comprehensive Examples!!!](https://github.com/eliotsykes/rspec-rails-examples)
+
 ## Matchers
 
 ```ruby 
