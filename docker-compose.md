@@ -1,8 +1,13 @@
 ## Commands 
 
 ```
-# rebuild and reload one container in a single step
-docker-compose up --detach --build <one service>
+# rebuild and reload one container in a single step (compose 1.18.x) 
+docker-compose up --force-recreate --build <one service>
+
+# or... 
+docker-compose build <one service>
+# stop all containers 
+# start all containers
 ```
 
 ## Logs 
