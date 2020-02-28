@@ -39,6 +39,8 @@ Google
 
 * Check if your pages are indexed by google: enter `site:yourdomain.com` into 
 
-### Fonts
+### Frontend
 
 * [https://google-webfonts-helper.herokuapp.com/fonts](https://google-webfonts-helper.herokuapp.com/fonts) generates different formats and CSS for Google web fonts (for self-hosting).
+
+* [Adding to Chrome's Emulated Devices](https://www.danhendricks.com/2018/04/adding-iphone-galaxy-chrome-mobile-emulated-devices/)
