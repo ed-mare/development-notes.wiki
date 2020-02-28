@@ -32,6 +32,8 @@ for free VMs. The Windows 10 box includes both Edge and IE11.
 
 - Configure Network to NAT.
 
+- Give it 1 - 2.5 GB of memory.
+
 **Original**
 
 1. Download free Vagrant/VirtualBoxes for different versions of IE. They only last
