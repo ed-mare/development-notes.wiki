@@ -13,11 +13,26 @@
 - [ECMAScript Compatibility Table](https://kangax.github.io/compat-table/es6/)
 - [BrowserScope](http://www.browserscope.org/?category=network&v=top) - network (i.e., max connections)  and security features of browsers.
 
+## Tools 
+
+* [Adding to Chrome's Emulated Devices](https://www.danhendricks.com/2018/04/adding-iphone-galaxy-chrome-mobile-emulated-devices/)
+
 ## Testing
 
 ### Modern IE
 
 - https://developer.microsoft.com/en-us/microsoft-edge/
+
+**Revised** 
+
+- Download MS VirtualBox from [https://developer.microsoft.com/en-us/microsoft-edge/tools/vms/](https://developer.microsoft.com/en-us/microsoft-edge/tools/vms/)
+
+- Import the appliance directly into VirtualBox. The password is "Passw0rd!" 
+for free VMs. The Windows 10 box includes both Edge and IE11. 
+
+- Configure Network to NAT.
+
+**Original**
 
 1. Download free Vagrant/VirtualBoxes for different versions of IE. They only last
 90 days or so.
