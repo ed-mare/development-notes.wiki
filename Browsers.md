@@ -27,7 +27,7 @@
 
 - Download MS VirtualBox from [https://developer.microsoft.com/en-us/microsoft-edge/tools/vms/](https://developer.microsoft.com/en-us/microsoft-edge/tools/vms/)
 
-- Import the appliance directly into VirtualBox. The password is "Passw0rd!" 
+- Import it directly into VirtualBox. The password is "Passw0rd!" 
 for free VMs. The Windows 10 box includes both Edge and IE11. 
 
 - Configure Network to NAT.
