@@ -176,7 +176,7 @@ docker image prune -f # no prompt
 docker image prune -a 
 
 # Remove images created more than 24h ago.
-docker image prune -a -filter "until=24h"
+docker image prune -a --filter "until=24h"
 
 # filter by name 
 docker images -q "foobar*"
