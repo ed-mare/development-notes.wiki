@@ -55,7 +55,7 @@ Place the docker-credential-ecr-login binary on your PATH and set the contents o
 # error="docker-credential-ecr-login can only be used with Amazon Elastic Container Registry."
 
 {
-	"credsStore": "ecr-login"
+  "credsStore": "ecr-login"
 }
 ```
 
