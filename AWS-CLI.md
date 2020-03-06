@@ -43,7 +43,6 @@ sudo apt install amazon-ecr-credential-helper
 Place the docker-credential-ecr-login binary on your PATH and set the contents of your `~/.docker/config.json` file to be:
 
 ```json
-"credHelpers": 
 {
   "credHelpers": {
         "{ACCOUNT_ID}.dkr.ecr.{ECR_REGION}.amazonaws.com": "ecr-login"
