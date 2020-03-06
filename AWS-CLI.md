@@ -43,6 +43,17 @@ sudo apt install amazon-ecr-credential-helper
 Place the docker-credential-ecr-login binary on your PATH and set the contents of your `~/.docker/config.json` file to be:
 
 ```json
+"credHelpers": 
+{
+  "credHelpers": {
+        "{ACCOUNT_ID}.dkr.ecr.{ECR_REGION}.amazonaws.com": "ecr-login"
+  }
+}
+
+# Don't use this. It will try to use ear-login when pulling any docker 
+# image from anywhere, i.e., you will see error message:
+# error="docker-credential-ecr-login can only be used with Amazon Elastic Container Registry."
+
 {
 	"credsStore": "ecr-login"
 }
