@@ -52,6 +52,7 @@ ifconfig
 ip addr show
 
 # get public/external ip address
+dig +short myip.opendns.com @resolver1.opendns.com (if dig on system)
 curl ipecho.net/plain ; echo
 
 # Listening ports and applications
