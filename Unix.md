@@ -51,6 +51,9 @@ ifconfig
 # linux
 ip addr show
 
+# get public/external ip address
+curl ipecho.net/plain ; echo
+
 # Listening ports and applications
 
 # from https://www.cyberciti.biz/faq/unix-linux-check-if-port-is-in-use-command/
