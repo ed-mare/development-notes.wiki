@@ -137,6 +137,43 @@ end
 
 ## Stubbing 
 
+### Creating Test Classes 
+
+[Good article here.](https://makandracards.com/makandra/47189-rspec-how-to-define-classes-for-specs)
+
+This puts the class in the global namespace which can cause collisions: 
+
+```ruby 
+describe Notifier do
+  class TestRecord
+    # ...
+  end
+  
+  let(:record) { TestRecord.new }
+  
+  it { ... }
+end
+``` 
+
+Instead define it in a **let**:
+
+```ruby 
+describe Notifier do
+  let(:test_class) do
+    class Foo 
+      include Bar 
+    end
+   end
+end
+
+  it do
+   expect(test_class.new).to be_a(...)
+  end
+end
+
+
+```
+
 ### Typhoeus 
 
 [Typhoeus Stubbing (bottom of page)](https://github.com/typhoeus/typhoeus)
