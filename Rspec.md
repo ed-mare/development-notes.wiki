@@ -162,8 +162,11 @@ describe Notifier do
   let(:test_class) do
     class Foo 
       include Bar 
+      ...
     end
-   end
+
+    Foo
+  end
 end
 
   it do
