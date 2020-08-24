@@ -173,8 +173,35 @@ end
    expect(test_class.new).to be_a(...)
   end
 end
+```
 
+### Create Test Controller (Anonymous) 
 
+Example testing a controller mixin:
+
+```ruby 
+RSpec.describe PagingController, type: :controller do
+
+  # use anonymous controller
+  controller(ActionController::Base) do
+    include PagingController
+    def fake_index
+      render body:'raw text'
+    end
+  end
+
+  before do
+    routes.draw { get 'fake_index' => 'anonymous#fake_index' }
+  end
+
+  describe '#page' do
+    it 'sets @page to params[:page]' do
+      get :fake_index, :params => { page: '23' }
+      expect(response.body).to eq 'raw text'
+      expect(controller.send(:page)).to eq 23
+    end
+  end
+end 
 ```
 
 ### Typhoeus 
