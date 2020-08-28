@@ -108,6 +108,26 @@ RSpec.describe Foo do
 end  
 ```
 
+If methods are for a limited context like for a specific test or spec, they can be defined inline in the appropriate scope:
+
+```ruby 
+describe '#foo' do 
+
+  # scoped to #foo tests.
+  def verify_conditions(object)
+     expect(object.x).to eq(1)
+     expect(object.y).to eq(2)
+  end
+
+  it 'does something' do 
+     obj = MyClass.new
+     verify_conditions(obj)
+     expect(obj.foo).to eq(3)
+  end 
+
+end 
+```
+
 ### Shared Example [(Docs)](https://relishapp.com/rspec/rspec-core/v/3-8/docs/example-groups/shared-examples)
 
 ```ruby 
