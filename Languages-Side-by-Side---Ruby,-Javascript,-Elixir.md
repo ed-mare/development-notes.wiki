@@ -1576,7 +1576,7 @@ class See
   include Foo
 
   def foo
-    puts "not overridden by *including* Foo"
+    puts "overridden by including Foo"
   end
 end
 
@@ -1584,14 +1584,14 @@ class Saw
   prepend Foo
 
   def foo
-    puts "overridden by *prepending* Foo"
+    puts "not overridden by *prepending* Foo"
   end
 end
 
 Baz.bar # class method
 Baz.new.foo # instance method
-See.new.foo # # not overridden
-Saw.new.foo # # instance method
+See.new.foo # overridden
+Saw.new.foo # instance method
 puts Baz.ancestors.inspect # [Baz, Foo, Object, ...]
 puts See.ancestors.inspect # [See, Foo, Object, ...]
 puts Saw.ancestors.inspect # [Foo, Saw, Object, ...]
