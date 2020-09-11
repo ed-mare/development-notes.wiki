@@ -1,6 +1,7 @@
 # Nginx 
 
 - Docs -> http://nginx.org/en/docs/
+- Optimize -> [https://hostadvice.com/how-to/how-to-tune-and-optimize-performance-of-nginx-web-server/](https://hostadvice.com/how-to/how-to-tune-and-optimize-performance-of-nginx-web-server/)
 
 ## Tools
 
