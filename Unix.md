@@ -27,6 +27,10 @@ RUN cd / && \
 # OS distribution name and version
 uname -a
 
+# List packages installed 
+
+apt list
+
 # Ubuntu version (lsb -> linux standard base)
 lsb_release -a
 
