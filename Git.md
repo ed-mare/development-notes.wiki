@@ -125,6 +125,16 @@ git merge <branch name>
 git push origin master
 ```
 
+#### Logs
+
+```shell 
+# get last 30 logs 
+git log -n30 
+
+# get last 30 logs and show changed files
+git log -n30 --stat
+``` 
+
 #### Get History of File 
 
 ```shell 
