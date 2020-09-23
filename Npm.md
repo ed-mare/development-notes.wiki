@@ -38,7 +38,7 @@ npm list -g
 npm list -g --depth 0 # without dependency tree
 
 # check the version of an installed npm package
-npm view package-name-here version
+npm view <name> version
 
 # Run security checks 
 npm audit
@@ -59,6 +59,7 @@ npm install
 npm uninstall <name> --save (or --save-dev)
 npm install <name> --save (or --save-dev)
 npm update 
+npm update <name> --save (or --save-dev)
 
 # Lock all packages (including dependencies) to specific versions 
 npm shrinkwrap 
