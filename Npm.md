@@ -31,11 +31,11 @@ npm init
 
 # list all packages and dependencies
 npm list
-npm list --depth=0
+npm list --depth=0  # without dependency tree
 
 # See which packages are installed globally 
 npm list -g
-npm list -g --depth 0 # without dependency tree
+npm list -g --depth 0  # without dependency tree
 
 # check the version of an installed npm package
 npm view <name> version
