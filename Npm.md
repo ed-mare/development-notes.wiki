@@ -26,9 +26,6 @@ node -v
 # version of npm
 npm --version
 
-# run security checks 
-npm audit
-
 # creates a package.json file
 npm init
 
@@ -36,29 +33,37 @@ npm init
 npm list
 npm list --depth=0
 
+# See which packages are installed globally 
+npm list -g
+npm list -g --depth 0 # without dependency tree
+
 # check the version of an installed npm package
 npm view package-name-here version
+
+# Run security checks 
+npm audit
+
+# Show outdated packages.
+npm outdated
 
 # Check for outdated, incorrect, and unused dependencies.
 # https://www.npmjs.com/package/npm-check
 npm-check
 
-# Show outdated packages.
-npm outdated
-
-Package                       Current  Wanted  Latest  Location
-@babel/preset-env               7.3.0   7.3.0   7.3.1  web
-bootstrap                       4.1.1   4.1.1   4.2.1  web
-core-js                         2.6.2   2.6.2   2.6.3  web
-events                          2.1.0   2.1.0   3.0.0  web
+# https://docs.npmjs.com/cli/doctor
+npm doctor
 
 # like bundle install - installs/updates packages in package.json file
 # https://docs.npmjs.com/cli/install
 npm install
 npm uninstall <name> --save (or --save-dev)
 npm install <name> --save (or --save-dev)
+npm update 
 
-# run scripts - see example package.json above.
+# Lock all packages (including dependencies) to specific versions 
+npm shrinkwrap 
+
+# run scripts
 npm run test
 npm run-script test-junit
 npm run-script test-grep "./**/*obj.spec.js”
