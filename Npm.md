@@ -61,6 +61,9 @@ npm install <name> --save (or --save-dev)
 npm update 
 npm update <name> --save (or --save-dev)
 
+# Rebuild a package if scripts weren't execute bc of --no-scripts flag
+npm rebuild
+
 # Lock all packages (including dependencies) to specific versions 
 npm shrinkwrap 
 
