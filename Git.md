@@ -59,7 +59,7 @@ git diff 0da94be  59ff30c > my.patch
 # apply patch
 git apply my.patch
 
-# get name of file that changed to run tests, etc.
+# get name of files that changed to run tests, etc.
 bundle exec rspec $(git diff --name-only spec/)
 bundle exec rubocop $(git diff --name-only spec/)
 ```
