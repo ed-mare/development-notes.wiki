@@ -175,7 +175,26 @@ describe Notifier do
 end
 ``` 
 
-Instead define it in a **let**:
+Instead define classes in a module and, optionally, use rspec stub_const:
+
+```ruby
+module XyzPolicyTest
+  class Class1
+    ...  
+   end 
+end 
+
+RSpec.describe XyzPolicy, type: :model do
+  before do 
+     stub_const("Class1", XyzPolicyTest::Class1)
+  end 
+  it 'does something' do 
+    expect(Class1.new(1,2,3)).to change(...)
+  end 
+end 
+```
+
+Or define it in a **let**:
 
 ```ruby 
 describe Notifier do
