@@ -144,6 +144,9 @@ git log -n30 --stat
 ```shell 
 git log --follow -p -- file
 
+# show changes in each commit
+git log -n 10 -p path/to/file
+
 # last ten edits to file
 git log -n 10 path/to/file
 
