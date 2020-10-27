@@ -29,6 +29,7 @@ expect(10).not_to be_between(1, 10).exclusive
 
 # error 
 expect { raise StandardError, "my message" }.to raise_error.with_message(/my mess/)
+expect { raise StandardError, "my message" }.to raise_error.(ActiveRecord::RecordNotFound)
 
 # change
 expect { SomeJob.perform_later(user.id) }.to change(Delayed::Job, :count).by(1)
