@@ -37,8 +37,13 @@ expect { SomeJob.perform_later(user.id) }.to change(Delayed::Job, :count).by(1)
 # SPIES 
 
 # logs something
-expect(logger).to receive(:info).with(/foobar/)
+expect(Rails.logger).to receive(:info).ordered  # optional, if called more than 1x
+expect(Rails.logger).to receive(:info).with(/foobar/)
 some_action_that_logs_here()
+
+# See also
+# https://stackoverflow.com/questions/10998160/rspec-how-to-test-rails-logger-message-expectations
+# http://www.relishapp.com/rspec/rspec-mocks/v/3-4/docs/setting-constraints/matching-arguments
 
 # ASSOCIATION LOAD
 expect(record.association(:name).loaded?).to eq(false) 
