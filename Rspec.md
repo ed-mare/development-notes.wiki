@@ -26,6 +26,17 @@ expect(x).to respond_to(:timed_out?)
 # between 
 expect(a_time).to be_between(now, now + 3.seconds)
 expect(10).not_to be_between(1, 10).exclusive
+expect(actual).to be_within(delta).of(expected)
+
+# matchers and operators
+expect(actual).to be >  expected
+expect(actual).to be >= expected
+expect(actual).to be <= expected
+expect(actual).to be < expected
+expect(actual).to match(/expression/)
+expect("a string").to include("str")
+expect(actual).to start_with expected
+expect(actual).to end_with expected
 
 # error 
 expect { raise StandardError, "my message" }.to raise_error.with_message(/my mess/)
