@@ -59,6 +59,14 @@ git diff 0da94be  59ff30c > my.patch
 # apply patch
 git apply my.patch
 
+# Getting "patch does not apply"? 
+# The --reject option will instruct git to not fail if it 
+# cannot determine how to apply a patch, but instead to apply 
+# the individual hunks it can apply and create reject files (.rej) 
+# for hunks it cannot apply. Additionally, --whitespace=fix will 
+# warn about whitespace errors and try to fix them.
+git apply --reject --whitespace=fix my.patch
+
 # get name of files with uncommitted changes to run tests, etc.
 bundle exec rspec $(git diff --name-only spec/)
 bundle exec rubocop $(git diff --name-only)
